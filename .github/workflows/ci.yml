@@ -32,7 +32,7 @@ jobs:
           cmake --install .
 
     - name: Upload artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         path: build/install-dir
         name: ${{ matrix.configuration }}_Windows
@@ -58,7 +58,7 @@ jobs:
           cmake --install .
 
     - name: Upload artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         path: build/install-dir
         name: ${{ matrix.configuration }}_Linux
@@ -82,7 +82,7 @@ jobs:
           cmake --install .
 
     - name: Upload artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         path: build/install-dir
         name: ${{ matrix.configuration }}_LinuxARM
@@ -99,7 +99,7 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Download artifacts
-      uses: actions/upload-artifact@v8
+      uses: actions/download-artifact@v8
       with:
         name: ${{ matrix.configuration }}_Windows
         path: SocketStreams  
@@ -134,7 +134,7 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Download artifacts
-      uses: actions/upload-artifact@v8
+      uses: actions/download-artifact@v8
       with:
         name: ${{ matrix.configuration }}_Linux
         path: SocketStreams  
@@ -164,7 +164,7 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Download artifacts
-      uses: actions/upload-artifact@v8
+      uses: actions/download-artifact@v8
       with:
         name: ${{ matrix.configuration }}_LinuxARM
         path: SocketStreams  
@@ -198,7 +198,7 @@ jobs:
 
     - name: Download artifacts
       if: ${{ env.CURRENT_BRANCH == 'main' }}
-      uses: actions/upload-artifact@v8
+      uses: actions/download-artifact@v8
       
     - name: Setup Windows build list
       run: echo "WINDOWS_BUILD_LIST="$(ls | grep Windows)"" >> ${GITHUB_ENV}
