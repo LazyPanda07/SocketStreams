@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.27.0)
 
 set(CMAKE_CXX_STANDARD 20)
 set(DLL ${CMAKE_SOURCE_DIR}/../SocketStreams)
-set(BASE_TCP_SERVER_VERSION 1.15.0)
-set(GTEST_VERSION 1.17.0)
+set(BASE_TCP_SERVER_VERSION 1.19.1)
+set(GTEST_VERSION 1.18.0)
 
 project(Tests)
 
