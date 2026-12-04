@@ -150,11 +150,11 @@ namespace web
 
 		/**
 		 * @brief Send all raw bytes through network.
-		 * @tparam DataT 
-		 * @param data 
-		 * @param size 
-		 * @param endOfStream 
-		 * @param flags 
+		 * @tparam DataT
+		 * @param data
+		 * @param size
+		 * @param endOfStream
+		 * @param flags
 		 * @return Number of sended bytes
 		 */
 		template<typename DataT>
@@ -162,11 +162,11 @@ namespace web
 
 		/**
 		 * @brief Receive bytes from network. if size != return value then not all bytes received
-		 * @tparam DataT 
-		 * @param data 
-		 * @param size 
-		 * @param endOfStream 
-		 * @param flags 
+		 * @tparam DataT
+		 * @param data
+		 * @param size
+		 * @param endOfStream
+		 * @param flags
 		 * @return Number of received bytes
 		 */
 		template<typename DataT>
@@ -174,12 +174,12 @@ namespace web
 
 		/**
 		 * @brief Receive all bytes from network. if size != return value then connection is closed
-		 * @tparam DataT 
-		 * @param data 
+		 * @tparam DataT
+		 * @param data
 		 * @param size Receive bytes
-		 * @param endOfStream 
-		 * @param flags 
-		 * @return 
+		 * @param endOfStream
+		 * @param flags
+		 * @return
 		 */
 		template<typename DataT>
 		int receiveFullBytes(DataT* data, int size, bool& endOfStream, int flags = 0);
@@ -279,7 +279,8 @@ namespace web
 			}
 
 			totalSent += lastSend;
-		} while (totalSent < size);
+		}
+		while (totalSent < size);
 
 		return totalSent;
 	}
@@ -289,6 +290,7 @@ namespace web
 	{
 		int receive = 0;
 		char* actualData = reinterpret_cast<char*>(data);
+		bool noData = false;
 
 		while (buffers.size())
 		{
@@ -311,15 +313,25 @@ namespace web
 
 		if (size)
 		{
-			receive += this->receiveBytesImplementation(actualData, size, flags);
+			int temp = this->receiveBytesImplementation(actualData, size, flags);
+
+			if (temp == SOCKET_ERROR)
+			{
+#ifdef __LINUX__
+				noData = errno == EAGAIN || errno == EWOULDBLOCK;
+#else
+				noData = WSAGetLastError() == WSAEWOULDBLOCK;
+#endif
+				if (!noData)
+				{
+					this->throwException(__LINE__, __FILE__);
+				}
+			}
+
+			receive += temp;
 		}
 
-		endOfStream = !static_cast<bool>(receive);
-
-		if (receive == SOCKET_ERROR)
-		{
-			this->throwException(__LINE__, __FILE__);
-		}
+		endOfStream = !noData && !static_cast<bool>(receive);
 
 		return receive;
 	}
