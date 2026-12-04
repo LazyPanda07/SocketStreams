@@ -36,7 +36,7 @@ add_executable(
 target_include_directories(
 	${PROJECT_NAME} PUBLIC
 	${CMAKE_SOURCE_DIR}/../include
-	${basetcpserver_SOURCE_DIR}/src
+	${basetcpserver_SOURCE_DIR}/include
 )
 
 target_link_directories(
@@ -52,4 +52,4 @@ target_link_libraries(
 	gtest_main
 )
 
-install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_BINARY_DIR}/bin)
+install(TARGETS ${PROJECT_NAME} DESTINATION .)
